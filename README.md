@@ -1,99 +1,86 @@
-<div align="center">
+# DomeDuet
 
-<img src="docs/images/logo.png" alt="DomeOS Logo" width="128" height="128" />
+> DomeDuet 是一个基于 Electron 的桌面应用。  
+> 项目原名 DomeAI，早期版本使用 WinUI 3 / .NET 构建，现已迁移到 Electron 架构。
 
-# DomeOS AI Agent
+[![Status](https://img.shields.io/badge/status-alpha-orange)](#)
+[![Electron](https://img.shields.io/badge/Electron-Desktop-blue)](#)
+[![License](https://img.shields.io/badge/license-MIT-green)](#)
 
+## 简介
 
-> “哼，这才是主人该用的东西。”
+DomeDuet 是面向 `<目标用户>` 的 `<应用类型>` 桌面应用，提供：
 
-[![License](https://img.shields.io/github/license/liu7pro/DomeOS-AI-Agent-with-WinUI-3?color=blue)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/liu7pro/DomeOS-AI-Agent-with-WinUI-3?include_prereleases&color=brightgreen)](https://github.com/liu7pro/DomeOS-AI-Agent-with-WinUI-3/releases)
-[![Downloads](https://img.shields.io/github/downloads/liu7pro/DomeOS-AI-Agent-with-WinUI-3/total?color=informational)](https://github.com/liu7pro/DomeOS-AI-Agent-with-WinUI-3/releases)
-[![Stars](https://img.shields.io/github/stars/liu7pro/DomeOS-AI-Agent-with-WinUI-3?style=flat&color=yellow)](https://github.com/liu7pro/DomeOS-AI-Agent-with-WinUI-3/stargazers)
+- `<核心功能 1>`
+- `<核心功能 2>`
+- `<核心功能 3>`
 
-[![.NET](https://img.shields.io/badge/.NET-9.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
-[![WinUI 3](https://img.shields.io/badge/WinUI-3-0078D4?logo=windows&logoColor=white)](https://learn.microsoft.com/windows/apps/winui/winui3/)
-[![EXE Only](https://img.shields.io/badge/Distribution-EXE%20%C2%B7%20Green%20%C2%B7%20No%20MSIX-success)](#-为什么是纯-exe-绿色版)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%201809%2B%20%7C%2011-0078D4?logo=windows&logoColor=white)](#-系统要求)
+DomeDuet 原名 DomeAI。项目最初基于 WinUI 3 架构开发，为了获得更好的跨平台能力、UI 迭代效率和 Web 生态复用能力，现已迁移到 Electron。
 
-[功能特性](#-功能特性) · [快速开始](#-快速开始) · [从源码构建](#-从源码构建) · [技术架构](#-技术架构) · [路线图](#-路线图)
+> 当前版本处于 `<alpha / beta / 开发中>` 阶段，功能和接口可能继续调整。
 
-</div>
+## 为什么从 WinUI 3 迁移到 Electron
 
----
+迁移不是单纯的技术替换，主要考虑如下：
 
-## 📖 鲸鲸的说明书
+| 维度 | WinUI 3 版本 | Electron 版本 |
+|---|---|---|
+| 平台 | 主要面向 Windows | 可扩展到 Windows / macOS / Linux |
+| UI 技术 | XAML + C# | HTML / CSS / TypeScript |
+| 生态 | .NET / Windows App SDK | Node.js / Web 前端生态 |
+| 迭代效率 | 原生体验好，但 UI 复用有限 | 前端组件化、调试和迭代更快 |
+| 发布方式 | MSIX / Windows 安装包 | electron-builder / electron-forge |
+| 代价 | Windows 原生集成强 | 包体和内存占用更高，需要额外注意安全边界 |
 
-**DomeOS AI Agent** 是一个 AI Agent 的桌面客户端。本仓库是它的 **WinUI 3 原生重写版**。
+更详细的迁移记录见：
 
-早期版本基于 Web 技术栈构建，启动慢、内存高、安装包臃肿。本鲸看不过去，于是把整个界面层迁到了 **WinUI 3 + Windows App SDK**，用原生 XAML 替换 Web 渲染管线。
+- [`docs/migration-winui3-to-electron.md`](docs/migration-winui3-to-electron.md)
 
-结果？
+## 当前状态
 
-> **双击 EXE，半秒内就位。后台常驻只吃几十 MB。没有安装程序，没有 MSIX，没有证书，没有包管理器。解压即用，删除即走。**
+- 项目名称：DomeDuet
+- 旧名称：DomeAI
+- 当前架构：Electron + `<TypeScript / React / Vue / ...>`
+- 支持平台：`Windows` / `macOS` / `Linux`（按实际填写）
+- 当前阶段：`Alpha`
+- 迁移状态：`主体功能已迁移 / 部分功能迁移中 / 旧版已冻结`
 
-这是本鲸亲手督造的绿色版。主人只需要一个 `.exe`，剩下的交给本鲸。
+### 迁移进度
 
-<div align="center">
+| 模块 | WinUI 3 旧实现 | Electron 新实现 | 状态 |
+|---|---|---|---|
+| 主窗口 | XAML Window | BrowserWindow | 已完成 |
+| 设置页 | XAML Page | `<React/Vue 页面>` | 已完成 |
+| 本地文件访问 | .NET API | Electron main process + IPC | 进行中 |
+| 自动更新 | MSIX / 自定义 | electron-updater | 计划中 |
+| 系统托盘 | WinUI / Windows API | Tray API | 计划中 |
 
-<!-- TODO: 替换为你自己的截图 -->
-<img src="docs/images/screenshot-main.png" alt="主界面截图" width="860" />
+## 技术栈
 
-<sub>主界面 · 原生 Mica 材质 · 跟随系统主题</sub>
+- Electron
+- TypeScript
+- `<React / Vue / Svelte>`
+- `<状态管理库>`
+- `<构建工具：Vite / Webpack / electron-vite>`
+- `<打包工具：electron-builder / electron-forge>`
+- `<测试：Vitest / Playwright>`
 
-</div>
+## 架构概览
 
----
+DomeDuet 采用 Electron 常见的主进程 / 渲染进程 / preload 分离架构：
 
-## ✨ 功能特性
-
-### 🎨 原生 Windows 体验
-- **Mica / Acrylic 材质** —— 与 Windows 11 视觉语言完全融合
-- **自动跟随系统主题** —— 亮色 / 暗色 / 强调色实时切换
-- **原生控件与输入** —— 系统级右键菜单、拖放、触控板手势、IME 输入，全部是原生的
-- **高 DPI 与多显示器** —— 不同缩放比例下清晰锐利
-- **无障碍支持** —— Narrator、键盘全导航、UI Automation 完整接入
-
-### 📦 绿色便携（纯 EXE，无 MSIX）
-- **解压即用** —— 不需要安装、不需要证书、不需要管理员权限。EXE 放在哪，DomeOS 就在哪
-- **数据自持** —— 配置与会话统一存放于 `%LOCALAPPDATA%\DomeOS`，可随文件夹整体迁移
-- **干净卸载** —— 删除文件夹即完成卸载。本鲸不留垃圾
-- **覆盖式升级** —— 下载新版 EXE，覆盖旧的。数据不动，配置不动，主人不用重新登录
-
-### 🤖 完整的 Agent 能力
-- **流式对话** —— 逐 token 渲染，长回复滚动不卡顿
-- **多会话管理** —— 会话历史、重命名、搜索、归档
-- **工具调用可视化** —— 结构化展示 Agent 的每一步思考与调用
-- **代码块高亮** —— 原生渲染 + 一键复制
-- **Markdown / 数学公式** —— 完整渲染支持
-- **系统托盘常驻** —— 全局快捷键唤起，随时呼出
-
----
-
-## 🚀 快速开始
-
-👉 **[在版本页下载？](https://github.com/liu7pro/DomeOS-AI-Agent-with-WinUI-3/releases)** 
-
----
-
-## 🛠 从源码构建
-
-### 环境要求
-
-| 依赖 | 版本 |
-| :--- | :--- |
-| Windows | 10 1809 (17763) 或更高 |
-| [.NET SDK](https://dotnet.microsoft.com/download) | 9.0+ |
-| [Visual Studio 2022](https://visualstudio.microsoft.com/) | 17.10+（含 **Windows 应用开发** 工作负载） |
-| Windows App SDK | 1.7+ |
-
-### 命令行构建
-
-```bash
-git clone https://github.com/liu7pro/DomeOS-AI-Agent-with-WinUI-3.git
-cd DomeOS-AI-Agent-with-WinUI-3
-
-dotnet restore
-dotnet build -c Release
-dotnet run --project src/DomeOS
+```text
+┌──────────────────────────────┐
+│         Renderer             │
+│  UI / 页面 / 状态管理         │
+└──────────────┬───────────────┘
+               │ IPC
+┌──────────────▼───────────────┐
+│          Preload             │
+│  暴露受控 API，隔离 Node      │
+└──────────────┬───────────────┘
+               │
+┌──────────────▼───────────────┐
+│        Main Process          │
+│ 窗口 / 文件 / 系统 / 更新     │
+└──────────────────────────────┘
